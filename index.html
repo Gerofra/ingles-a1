@@ -182,11 +182,25 @@ nav.open .mbtn i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .acard .qq{font-size:14px;color:var(--mut);font-weight:700}
 .acard.on .qq{visibility:hidden}
 
-.lsay{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--dk);background:#fff;color:var(--dk);font:800 15px Nunito,sans-serif;cursor:pointer;flex:none}
-.lsay::before{content:"";width:18px;height:18px;background:var(--dk);-webkit-mask:var(--spk) center/contain no-repeat;mask:var(--spk) center/contain no-repeat}
+.lsay{margin-left:auto;display:inline-grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--dk);background:#fff;cursor:pointer;flex:none;align-self:center}
+.lsay::before{content:"";width:22px;height:22px;background:var(--dk);-webkit-mask:var(--spk) center/contain no-repeat;mask:var(--spk) center/contain no-repeat}
 .lsay.on{background:var(--dk);color:#fff}.lsay.on::before{background:#fff}
 .lead,.tip,.sm{cursor:pointer}
-@media(max-width:560px){.lh .in{flex-wrap:wrap}.lsay{margin-left:0;min-height:40px;font-size:14px;padding:4px 14px}}
+
+.sheet{position:fixed;inset:0;z-index:55;background:rgba(14,22,55,.55);display:flex;justify-content:flex-end}
+.sheet[hidden]{display:none}
+.spanel{background:var(--bg);width:min(820px,100%);height:100%;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.25);animation:sin .3s ease-out both}
+@keyframes sin{from{transform:translateX(40px)}to{transform:none}}
+.shd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--line);background:var(--bg)}
+.shd b{flex:1;min-width:0;font:800 20px/1.1 'Baloo 2',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shd .b{flex:none}
+@media(max-width:560px){.shd .lg{display:none}.shd b{font-size:17px}}
+.shb{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--card)}
+.sbody{flex:1;overflow:auto;overscroll-behavior:contain}
+.sbody .go{display:none}
+.sbody .lesson{padding-bottom:24px}
+body.lock{overflow:hidden}
+.gob{margin-left:8px;background:var(--dk);color:#fff;border-radius:999px;padding:1px 9px;font-size:13px}
 /* formas cortas */
 .sm{margin:0 0 12px;font-weight:700;color:var(--mut)}
 .apo{color:var(--no);font-size:1.25em}
@@ -253,8 +267,8 @@ td.n{background:color-mix(in srgb,var(--no) 20%,transparent);font-weight:800;cur
 .sp span b{color:var(--no)}
 
 /* practice */
-.practice{background:light-dark(#eef3ff,#0b1230);padding-bottom:40px}
-.final{background:var(--hero);padding-bottom:50px}
+.practice{--pbg:light-dark(#eef3ff,#0b1230);background:var(--pbg);padding-bottom:40px}
+.final{--pbg:var(--hero);background:var(--hero);padding-bottom:50px}
 .who{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 4px;font-weight:800}
 .who label{display:flex;align-items:center;gap:8px}
 .who input{font:inherit;font-size:16px;border:0;border-bottom:3px solid var(--ink);background:transparent;color:inherit;width:12em;padding:4px}
@@ -272,13 +286,16 @@ td.n{background:color-mix(in srgb,var(--no) 20%,transparent);font-weight:800;cur
 .prog i{display:block;height:100%;width:0;background:var(--dk);border-radius:99px;transition:width .6s}
 .tile .pc{font-weight:800;font-size:15px}
 .pth{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-bottom:14px}
-.bk2{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.pbar{position:sticky;top:var(--navh,60px);z-index:15;display:flex;align-items:center;gap:10px;padding:8px 0;margin:0 0 6px;background:var(--pbg)}
+.pbar .steps{margin:0;flex:1;justify-content:center;gap:8px}
+.theory{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--dk);background:var(--c);color:var(--dk);font:800 15px Nunito,sans-serif;cursor:pointer;flex:none}
+.theory:hover{transform:translateY(-2px)}
+.bk2{width:44px;height:44px;flex:none;font-size:20px;line-height:1;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
 .bk2:hover{border-color:var(--c)}
 .pth h2{font-size:clamp(28px,4vw,40px);width:100%}
 .pth p{margin:0;font-weight:800;color:var(--mut)}
 .pth .back{margin-left:auto;font-weight:800;font-size:15px}
 .steps{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
-.steps span{font-weight:800;color:var(--mut);font-size:15px;margin-right:2px}
 .step{width:44px;height:44px;border-radius:50%;border:3px solid var(--c);background:var(--bg);color:var(--ink);font:800 18px/1 'Baloo 2',sans-serif;cursor:pointer;transition:transform .2s}
 .step[aria-current=step]{background:var(--c);color:var(--dk);border-color:var(--dk);transform:scale(1.12)}
 .step.done{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -413,7 +430,8 @@ footer a{color:#ffd23f}
  .lh{padding:14px 0 18px;margin-bottom:20px}
  .lh .in{flex-wrap:wrap;gap:8px 12px}
  .lh .in>div{flex:1 1 200px}
- .lsay{margin-left:0}
+ .lh .in{flex-wrap:nowrap}
+ .lsay{width:44px;height:44px}
  .tt .cl .pic{white-space:nowrap;font-size:30px}.tt .far .pic{font-size:20px}
  .lh .ico{font-size:38px}
  .lh h2{font-size:28px}
@@ -448,7 +466,11 @@ footer a{color:#ffd23f}
  .tile b{font-size:20px}.tile .tes,.tile .tmeta{font-size:13px}.tile .pc{font-size:14px}
  .pth h2{font-size:26px}
  .pth .back{font-size:14px}
- .steps{gap:8px}
+ .pbar{gap:6px}
+ .pbar .steps{gap:4px;flex-wrap:nowrap}
+ .step{width:36px;height:36px;font-size:16px;flex:none}
+ .theory{padding:6px 10px;font-size:14px}
+ .bk2{width:40px;height:40px;min-height:40px}
  .exc{border-radius:20px;border-width:2px}
  .exc header{padding:14px 16px 12px}
  .exc h3{font-size:22px}
@@ -482,7 +504,7 @@ footer a{color:#ffd23f}
  .box,.exc,.tip,.tt,.room,.flip,.acard,.pair,table{break-inside:avoid}
  .practice,.final{background:#fff}
  .ptopic,.ptopic[hidden]{display:block!important;break-before:page;max-width:none}
- .tiles,.steps,.pnav,.bk2,.lkhint{display:none!important}
+ .tiles,.steps,.pnav,.bk2,.lkhint,.pbar{display:none!important}
  .exc{display:block!important;border:2px solid #000;margin-bottom:12px;break-inside:avoid;box-shadow:none}
  .exc header{background:#fff!important;border-bottom:2px solid #000;padding:8px 12px}
  .items{padding:8px 10px;gap:4px}
@@ -548,6 +570,10 @@ footer a{color:#ffd23f}
  <p class="psum" id="psum"></p>
  <button type="button" class="btn" id="pbtn">Imprimir</button>
  <p class="hint" id="phint" hidden>Si no se abre la ventana de impresión, presioná <b>Ctrl + P</b> (o <b>Cmd + P</b> en Mac). Las fichas salen en blanco, listas para completar.</p>
+</div></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="spanel">
+ <div class="shd"><span class="shb"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H11v16H4.5c-.8 0-1.5.7-1.5 1.5zM21 5.5c0-.8-.7-1.5-1.5-1.5H13v16h6.5c.8 0 1.5.7 1.5 1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b id="stitle">Teoría</b><button type="button" class="b sback" id="sclose">← Volver<span class="lg"> al ejercicio</span></button></div>
+ <div class="sbody" id="sbody"></div>
 </div></div>
 <div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askt"><div class="askb">
  <h3 id="askt">¿Empezar de cero?</h3>
@@ -949,7 +975,7 @@ const ROOMSVG='<svg viewBox="0 0 640 400" role="img" aria-label="Dormitorio: una
 const room=()=>ROOMSVG;
 $('#room').innerHTML=room();
 $$('.lesson').forEach((l,i,all)=>{const g=l.querySelector('.go');if(g){const n=document.createElement('a');n.className='go alt';n.href=all[i+1]?'#'+all[i+1].id:'#practice';n.textContent=all[i+1]?'Siguiente tema →':'Ir a los ejercicios →';g.after(n)}});
-$$('.lesson').forEach(l=>{const b=document.createElement('button');b.type='button';b.className='lsay noprint';b.textContent='Escuchar en español';l.querySelector('.lh .in').append(b)});
+$$('.lesson').forEach(l=>{const b=document.createElement('button');b.type='button';b.className='lsay noprint';b.setAttribute('aria-label','Escuchar la explicación en español');b.title='Escuchar en español';l.querySelector('.lh .in').append(b)});
 
 const MP=['I','you','he','she','it','we','they'];
 const th=p=>/^(he|she|it)$/.test(p),C=s=>s[0].toUpperCase()+s.slice(1);
@@ -1085,7 +1111,7 @@ function exc(tp,ex,j){
  const pic=ex.pic=='room'?`<div class="room" aria-label="Dibujo de un dormitorio">${room()}</div>`:ex.pic=='read'?READ:'';
  return `<article class="exc" data-id="${id}"><header><span class="num">Ejercicio ${j+1} de ${tp.ex.length}</span><h3>${esc(ex.h)}</h3><p class="ins">${esc(ex.i)}</p></header>${pic}${box}${body?`<ol class="items">${body}</ol>`:''}<div class="bar"><button type="button" class="b chk">Corregir ✓</button><button type="button" class="b alt show">Ver respuestas</button><button type="button" class="b alt rst">Borrar</button><span class="score" aria-live="polite"></span></div></article>`;
 }
-const sec=tp=>`<section class="ptopic" id="p-${tp.id}" data-t="${tp.id}" style="--c:${tp.c}" hidden><div class="pth"><button type="button" class="bk2">← Todos los temas</button>${tp.l?`<a class="back" href="#${tp.l}">Repasar la explicación</a>`:''}<h2>${esc(tp.n)}</h2><p>${esc(tp.es)}</p></div><div class="steps"><span>Ejercicios:</span>${tp.ex.map((ex,j)=>`<button type="button" class="step" data-j="${j}" aria-label="Ejercicio ${j+1}">${j+1}</button>`).join('')}</div><div class="exs">${tp.ex.map((ex,j)=>exc(tp,ex,j)).join('')}</div><div class="pnav"><button type="button" class="b prev">← Anterior</button><button type="button" class="b next">Siguiente →</button></div></section>`;
+const sec=tp=>`<section class="ptopic" id="p-${tp.id}" data-t="${tp.id}" style="--c:${tp.c}" hidden><div class="pbar"><button type="button" class="bk2" aria-label="Volver a todos los temas" title="Todos los temas">←</button><div class="steps">${tp.ex.map((ex,j)=>`<button type="button" class="step" data-j="${j}" aria-label="Ejercicio ${j+1}">${j+1}</button>`).join('')}</div>${tp.l?`<button type="button" class="theory" data-l="${tp.l}" aria-label="Ver la explicación de este tema"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H11v16H4.5c-.8 0-1.5.7-1.5 1.5zM21 5.5c0-.8-.7-1.5-1.5-1.5H13v16h6.5c.8 0 1.5.7 1.5 1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Teoría</span></button>`:''}</div><div class="pth"><h2>${esc(tp.n)}</h2><p>${esc(tp.es)}</p></div><div class="exs">${tp.ex.map((ex,j)=>exc(tp,ex,j)).join('')}</div><div class="pnav"><button type="button" class="b prev">← Anterior</button><button type="button" class="b next">Siguiente →</button></div></section>`;
 const tile=(tp,i)=>`<button type="button" class="tile" data-t="${tp.id}" style="--c:${tp.c}"><span class="tn">${tp.f?'Prueba final':'Tema '+(i+1)}</span><b>${esc(tp.n)}</b><span class="tes">${esc(tp.es)}</span><span class="tmeta">${tp.ex.length} ejercicios · ${tp.ex.reduce((a,e)=>a+e.it.length,0)} preguntas</span><span class="prog"><i></i></span><span class="pc"></span></button>`;
 const PT=T.filter(t=>!t.f),FT=T.filter(t=>t.f);
 $('#prac').innerHTML=`<div class="tiles">${PT.map(tile).join('')}</div>`+PT.map(sec).join('');
@@ -1098,6 +1124,7 @@ let S={a:{},s:{},who:{},c:{}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const stars=()=>{$('#stars').textContent=Object.values(S.s).reduce((a,b)=>a+b,0);
  T.forEach(tp=>{let got=0,tot=0;tp.ex.forEach((ex,j)=>{const id=`${tp.id}-${j}`,n=S.s[id]||0;got+=n;tot+=ex.it.length;const st=$(`#p-${tp.id} .step[data-j="${j}"]`);if(st)st.classList.toggle('done',n==ex.it.length)});
+  const go=$(`.lesson .go[href="#p-${tp.id}"]`);if(go){let g=go.querySelector('.gob');if(!g){g=document.createElement('span');g.className='gob';go.append(g)}g.textContent=got==tot?'✓':`★ ${got}/${tot}`;g.hidden=!got}
   const tl=$(`.tile[data-t="${tp.id}"]`);if(tl){tl.querySelector('.prog i').style.width=(100*got/tot)+'%';tl.querySelector('.pc').textContent=got==tot?'★ ¡Completo!':got?`★ ${got} / ${tot}`:'Empezar →'}})};
 const clr=li=>li.classList.remove('ok','no','empty');
 
@@ -1180,6 +1207,13 @@ function go(s,j){
  const nx=s.querySelector('.next');nx.classList.remove('hot');nx.textContent=j<exs.length-1?'Siguiente ejercicio →':'Terminar tema ✓';
  S.c[s.dataset.t]=j;save();requestAnimationFrame(()=>drawAll(exs[j]));
 }
+let thL=null,thP=null,thY=0;
+function openTheory(lid){const l=$('#'+lid);if(!l)return;thY=scrollY;thP=document.createComment('');l.before(thP);$('#sbody').append(l);thL=l;$('#stitle').textContent='Teoría · '+l.querySelector('.lh h2').textContent;$('#sheet').hidden=false;document.body.classList.add('lock');$('#sbody').scrollTop=0;$('#sclose').focus({preventScroll:true})}
+function closeTheory(){if(!thL)return;thP.replaceWith(thL);thL=null;$('#sheet').hidden=true;document.body.classList.remove('lock');try{speechSynthesis.cancel()}catch(e){}scrollTo({top:thY,behavior:'instant'})}
+$('#sclose').addEventListener('click',closeTheory);
+$('#sheet').addEventListener('click',e=>{if(e.target.id=='sheet')closeTheory()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&thL)closeTheory()});
+const navH=()=>document.documentElement.style.setProperty('--navh',$('nav').offsetHeight+'px');navH();addEventListener('resize',navH);
 function openT(id,j){
  const s=$('#p-'+id);if(!s)return;const box=s.parentElement;
  box.querySelector('.tiles').hidden=true;$$('.ptopic',box).forEach(x=>x.hidden=x!==s);
@@ -1191,6 +1225,7 @@ document.addEventListener('click',e=>{
  const tl=t.closest('.tile');if(tl){openT(tl.dataset.t);return}
  const s=t.closest('.ptopic');
  if(s&&t.closest('.bk2')){closeT(s);return}
+ const th=t.closest('.theory');if(th){openTheory(th.dataset.l);return}
  if(s&&t.closest('.step')){go(s,+t.closest('.step').dataset.j);return}
  if(s&&t.closest('.prev')){go(s,(S.c[s.dataset.t]||0)-1);s.scrollIntoView({block:'start'});return}
  if(s&&t.closest('.next')){const j=S.c[s.dataset.t]||0;if(j>=$$('.exc',s).length-1)closeT(s);else{go(s,j+1);s.scrollIntoView({block:'start'})}return}
