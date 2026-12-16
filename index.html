@@ -339,6 +339,7 @@ footer a{color:#ffd23f}
  <a class="nl" href="#practice">Ejercicios</a>
  <a class="nl" href="#final">Prueba final</a>
  <span class="stars" title="Respuestas correctas"><b>★</b> <span id="stars">0</span> / <span id="total">0</span></span>
+ <button type="button" class="rsall" id="spd" title="Velocidad de la voz">Voz: lenta</button>
  <button type="button" class="rsall" id="rsall">Reiniciar</button>
 </div></nav>
 <div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askt"><div class="askb">
@@ -714,7 +715,11 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- speech ---------- */
 let voices=[];const lv=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
-function say(t){if(!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;const v=voices.find(v=>/en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const RATES=[['lenta',.6],['muy lenta',.45],['normal',.85]];
+let ri=0;try{ri=+(localStorage.getItem('english-a1-rate')||0)%RATES.length}catch(e){}
+const spd=document.getElementById('spd');const showSpd=()=>{spd.textContent='Voz: '+RATES[ri][0]};showSpd();
+spd.addEventListener('click',()=>{ri=(ri+1)%RATES.length;showSpd();try{localStorage.setItem('english-a1-rate',ri)}catch(e){}say('Hello! I am Mia.')});
+function say(t){if(!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=RATES[ri][1];const v=voices.find(v=>/en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const textOf=el=>{if(el.dataset.say)return el.dataset.say;const c=el.cloneNode(true);c.querySelectorAll('.es,.sg,.swap>b+b').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 
 /* ---------- topic list ---------- */
