@@ -66,14 +66,28 @@ nav.open .mbtn i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .btn:hover{transform:translateY(-2px)}
 .scene{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 0 rgba(20,24,58,.18))}
 .scene g[data-say]{cursor:pointer}
-.printbox{margin-top:16px;font-size:15px}
-.printbox summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;opacity:.75;text-decoration:underline;text-underline-offset:3px}
-.printbox summary:hover{opacity:1}
-.printbox[open]{background:light-dark(#fff6cc,#22306b);border-radius:14px;padding:4px 14px 12px}
-.printbox label{display:inline-flex;align-items:center;gap:6px;margin:2px 12px 2px 0;font-weight:700;min-height:36px;cursor:pointer}
-.printbox input{width:18px;height:18px;accent-color:var(--nav)}
-.printbox .btn{min-height:40px;font-size:15px;padding:6px 18px;margin-top:4px}
-.printbox .hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+.plink{margin-top:14px;min-height:44px;background:none;border:0;padding:0;font:700 15px Nunito,sans-serif;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.plink:hover{opacity:1}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.pbx{max-width:560px;width:100%;max-height:calc(100% - 20px);overflow:auto;padding:18px 18px 20px}
+.pbh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pclose{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;flex:none}
+.pq{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pqb{min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
+.pqb:hover{border-color:var(--nav)}
+.ptab{display:grid;grid-template-columns:minmax(0,1fr) auto auto;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.ptab>*{padding:8px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;min-height:46px}
+.ptab .ph{font-weight:800;font-size:13px;color:var(--mut);background:var(--card);min-height:0;justify-content:center}
+.ptab .ph:first-child{justify-content:flex-start}
+.ptab .pn2{gap:8px;font-weight:800;font-size:15px}
+.ptab .pn2 i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.ptab .pn2 small{font-weight:700;color:var(--mut)}
+.ptab label{justify-content:center;cursor:pointer}
+.ptab input,.pkey input{width:22px;height:22px;accent-color:var(--nav);cursor:pointer}
+.ptab .na{justify-content:center;color:var(--mut)}
+.pkey{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-weight:700;cursor:pointer;min-height:44px}
+.psum{margin:4px 0 12px;font-size:15px;color:var(--mut);font-weight:700}
+.pbx .hint{font-size:14px;color:var(--mut);margin:10px 0 0}
 
 .topics{display:flex;gap:8px;padding:14px 0 4px}
 .topics a{flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;background:var(--bg)}
@@ -379,7 +393,7 @@ footer a{color:#ffd23f}
  .hero h1{font-size:34px}
  .hero p.sub{font-size:16px;margin:8px 0 14px}
  .cta .btn{flex:1 1 0;padding:8px 12px;font-size:15px;min-height:46px}
- .printbox{margin-top:6px}
+ .plink{margin-top:8px}
  .sect{padding-block:22px 4px}
  .sect h2.big{font-size:34px}
  .sect p.lead0{font-size:16px;margin:6px 0}
@@ -492,9 +506,9 @@ footer a{color:#ffd23f}
  .swap>b+b::before{content:"→ "}
  .room span{animation:none}
  .ex::before{display:none}
- .pm-ex .learn,.pm-ex .lesson{display:none!important}
- .pm-th .practice,.pm-th .final{display:none!important}
- .pm-ex .ptopic:first-of-type{break-before:auto}
+ .learn{display:none!important}
+ .skip,.ptopic.skip,.ptopic.skip[hidden]{display:none!important}
+ .practice>.in>.lead0,.final>.in>.lead0{display:none}
 }
 </style>
 </head>
@@ -508,10 +522,20 @@ footer a{color:#ffd23f}
   <a class="nl" href="#learn">Aprender</a>
   <a class="nl" href="#practice">Ejercicios</a>
   <a class="nl" href="#final">Prueba final</a>
+  <button type="button" class="rsall" id="popen2">Imprimir</button>
   <button type="button" class="rsall" id="spd" title="Velocidad de la voz">Voz: lenta</button>
   <button type="button" class="rsall" id="rsall">Reiniciar</button>
  </div>
 </div></nav>
+<div class="ask noprint" id="pdlg" hidden role="dialog" aria-modal="true" aria-labelledby="pdt"><div class="askb pbx">
+ <div class="pbh"><h3 id="pdt">¿Qué querés imprimir?</h3><button type="button" class="pclose" id="pclose" aria-label="Cerrar">✕</button></div>
+ <div class="pq"><button type="button" class="pqb" data-q="all">Todo</button><button type="button" class="pqb" data-q="th">Solo explicaciones</button><button type="button" class="pqb" data-q="ex">Solo ejercicios</button><button type="button" class="pqb" data-q="none">Nada</button></div>
+ <div class="ptab" id="ptab"></div>
+ <label class="pkey"><input type="checkbox" id="pk"> Agregar las respuestas (para el profe)</label>
+ <p class="psum" id="psum"></p>
+ <button type="button" class="btn" id="pbtn">Imprimir</button>
+ <p class="hint" id="phint" hidden>Si no se abre la ventana de impresión, presioná <b>Ctrl + P</b> (o <b>Cmd + P</b> en Mac). Las fichas salen en blanco, listas para completar.</p>
+</div></div>
 <div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askt"><div class="askb">
  <h3 id="askt">¿Empezar de cero?</h3>
  <p>Se borran todas las respuestas, las estrellas y el nombre en este dispositivo.</p>
@@ -523,17 +547,9 @@ footer a{color:#ffd23f}
 <header class="hero" id="top"><div class="in">
  <div>
   <h1>English A1 Adventure</h1>
-  <p class="sub">Aprendé inglés paso a paso: primero miramos y escuchamos explicaciones animadas, después practicamos con más de 250 ejercicios como los del examen. Tocá cualquier oración con el parlante para escucharla.</p>
+  <p class="sub">Aprendé inglés paso a paso: primero miramos y escuchamos explicaciones animadas, después practicamos con más de 300 ejercicios como los del examen. Tocá cualquier oración con el parlante para escucharla.</p>
   <div class="cta"><a class="btn" href="#learn">Aprender</a><a class="btn lt" href="#practice">Hacer ejercicios</a></div>
-  <details class="printbox noprint">
-   <summary>Imprimir fichas</summary>
-   <label><input type="radio" name="pm" id="pm-all" value="all" checked> Todo</label>
-   <label><input type="radio" name="pm" id="pm-th" value="th"> Solo explicaciones</label>
-   <label><input type="radio" name="pm" id="pm-ex" value="ex"> Solo ejercicios</label>
-   <label><input type="checkbox" id="pk"> Con respuestas (para el profe)</label>
-   <div><button type="button" class="btn" id="pbtn">Imprimir</button></div>
-   <p class="hint" id="phint" hidden>Si no se abre la ventana de impresión, presioná <b>Ctrl + P</b> (o <b>Cmd + P</b> en Mac). Las fichas salen en blanco, listas para completar.</p>
-  </details>
+  <button type="button" class="plink noprint" id="popen">Imprimir fichas</button>
  </div>
  <svg class="scene" viewBox="0 0 600 420" role="img" aria-label="Emma saluda, Leo salta y el perro Rocky mueve la cola">
   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0ff"/><stop offset="1" stop-color="#cdeeff"/></linearGradient></defs>
@@ -1216,9 +1232,27 @@ $('#askyes').addEventListener('click',()=>{
 });
 
 /* ---------- print ---------- */
-const pmode=()=>{const m=$('input[name=pm]:checked').value,b=document.body.classList;b.toggle('pm-th',m=='th');b.toggle('pm-ex',m=='ex');b.toggle('key',$('#pk').checked)};
-$$('input[name=pm],#pk').forEach(x=>x.addEventListener('change',pmode));
-$('#pbtn').addEventListener('click',()=>{pmode();$('#phint').hidden=false;try{window.print()}catch(e){}});
+const PR=[...TOP.map(([l,n,c])=>({l,p:'p-t'+l.slice(1),n,c})),{p:'p-f1',n:'Prueba final: lectura',c:'#ff6b6b'},{p:'p-f2',n:'Prueba final: repaso',c:'#5b9bff'}];
+$('#ptab').innerHTML='<span class="ph">Tema</span><span class="ph">Explicación</span><span class="ph">Ejercicios</span>'+PR.map((r,i)=>`<span class="pn2" style="--c:${r.c}"><i></i>${esc(r.n)}</span>${r.l?`<label title="Explicación"><input type="checkbox" class="pc-l" data-id="${r.l}" id="pl-${i}" checked aria-label="Explicación de ${esc(r.n)}"></label>`:'<span class="na">–</span>'}<label title="Ejercicios"><input type="checkbox" class="pc-p" data-id="${r.p}" id="pp-${i}" checked aria-label="Ejercicios de ${esc(r.n)}"></label>`).join('');
+const pdlg=$('#pdlg');
+const psum=()=>{const l=$$('.pc-l:checked').length,p=$$('.pc-p:checked').length;$('#psum').textContent=l+p?`Vas a imprimir ${l} ${l==1?'explicación':'explicaciones'} y ${p} ${p==1?'grupo':'grupos'} de ejercicios${$('#pk').checked?', con respuestas':''}.`:'No elegiste nada todavía.';$('#pbtn').disabled=!(l+p)};
+const papply=()=>{
+ $$('.pc-l').forEach(x=>$('#'+x.dataset.id).classList.toggle('skip',!x.checked));
+ $$('.pc-p').forEach(x=>$('#'+x.dataset.id).classList.toggle('skip',!x.checked));
+ $('#practice').classList.toggle('skip',!$$('#prac .pc-p:checked, .pc-p:checked').some(x=>x.dataset.id.startsWith('p-t')));
+ $('#final').classList.toggle('skip',!$$('.pc-p:checked').some(x=>x.dataset.id.startsWith('p-f')));
+ document.body.classList.toggle('key',$('#pk').checked);
+ let first=true;$$('.lesson,.ptopic').forEach(el=>{el.style.breakBefore='';if(!el.classList.contains('skip')&&first){el.style.breakBefore='auto';first=false}});
+};
+pdlg.addEventListener('change',()=>{psum();papply()});
+$$('.pqb').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q;$$('.pc-l').forEach(x=>x.checked=q=='all'||q=='th');$$('.pc-p').forEach(x=>x.checked=q=='all'||q=='ex');psum();papply()}));
+const popen=()=>{setMenu(false);pdlg.hidden=false;psum();$('#pclose').focus()};
+$('#popen').addEventListener('click',popen);$('#popen2').addEventListener('click',popen);
+$('#pclose').addEventListener('click',()=>{pdlg.hidden=true});
+pdlg.addEventListener('click',e=>{if(e.target==pdlg)pdlg.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')pdlg.hidden=true});
+$('#pbtn').addEventListener('click',()=>{papply();$('#phint').hidden=false;try{window.print()}catch(e){}});
+papply();
 
 /* ---------- start ---------- */
 function start(d){
