@@ -993,8 +993,23 @@ const RATES=[['lenta',.6],['muy lenta',.45],['normal',.85]];
 let ri=0;try{ri=+(localStorage.getItem('english-a1-rate')||0)%RATES.length}catch(e){}
 const spd=document.getElementById('spd');const showSpd=()=>{spd.textContent='Voz: '+RATES[ri][0]};showSpd();
 spd.addEventListener('click',()=>{ri=(ri+1)%RATES.length;showSpd();try{localStorage.setItem('english-a1-rate',ri)}catch(e){}say('Hello! I am Emma.')});
-function say(t){if(!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=RATES[ri][1];const v=voices.find(v=>/en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-function sayEs(t){if(!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[✔✘→↓·]/g,' ').replace(/\s\/\s/g,' o ').replace(/\s+/g,' ').trim());u.lang='es-AR';u.rate=Math.min(1,RATES[ri][1]+.25);const v=voices.find(v=>/es[-_](AR|419|US|MX)/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=()=>$$('.lsay.on').forEach(x=>x.classList.toggle('on',false));speechSynthesis.speak(u)}catch(e){}}
+/* audio grabado (OpenAI) primero; la voz del navegador queda de respaldo */
+let AMAP=null;fetch('audio/map.json').then(r=>r.ok?r.json():null).then(m=>{AMAP=m}).catch(()=>{});
+const PRATE=[1,.8,1.15];const N=t=>String(t).replace(/\s+/g,' ').trim();
+let cur=null,seq=0;
+const lsOff=()=>$$('.lsay.on').forEach(x=>x.classList.remove('on'));
+function stopAll(){seq++;if(cur){cur.onended=cur.onerror=null;try{cur.pause()}catch(e){}cur=null}try{speechSynthesis.cancel()}catch(e){}}
+function ttsEn(t,done){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=RATES[ri][1];const v=voices.find(v=>/en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;if(done)u.onend=u.onerror=done;speechSynthesis.speak(u)}catch(e){done&&done()}}
+function ttsEs(t,done){try{const u=new SpeechSynthesisUtterance(t.replace(/[✔✘→↓·]/g,' ').replace(/\s\/\s/g,' o ').replace(/\s+/g,' ').trim());u.lang='es-AR';u.rate=Math.min(1,RATES[ri][1]+.25);const v=voices.find(v=>/es[-_](AR|419|US|MX)/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));if(v)u.voice=v;if(done)u.onend=u.onerror=done;speechSynthesis.speak(u)}catch(e){done&&done()}}
+function play1(lang,t,done){const id=seq,f=AMAP&&AMAP[lang]&&AMAP[lang][N(t)];const fb=()=>{if(id!=seq)return;cur=null;(lang=='en'?ttsEn:ttsEs)(t,()=>{if(id==seq&&done)done()})};
+ if(!f){fb();return}
+ let gone=false;const once=()=>{if(gone)return;gone=true;fb()};
+ const a=new Audio('audio/'+f);a.preservesPitch=true;a.playbackRate=PRATE[ri];cur=a;
+ a.onended=()=>{if(id!=seq)return;cur=null;done&&done()};a.onerror=once;
+ const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name=='AbortError')return;once()})}
+function playSeq(lang,list,done){stopAll();const id=seq;let i=0;const next=()=>{if(id!=seq)return;if(i>=list.length){done&&done();return}play1(lang,list[i++],next)};next()}
+function say(t){if(!t)return;playSeq('en',[t])}
+function sayEs(t,done){if(!t)return;playSeq('es',[t],done||lsOff)}
 const textOf=el=>{if(el.dataset.say)return el.dataset.say;const c=el.cloneNode(true);c.querySelectorAll('.es,.sg,.swap>b+b').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 
 /* ---------- topic list ---------- */
@@ -1251,7 +1266,7 @@ function go(s,j){
 }
 let thL=null,thP=null,thY=0;
 function openTheory(lid){const l=$('#'+lid);if(!l)return;thY=scrollY;thP=document.createComment('');l.before(thP);$('#sbody').append(l);thL=l;$('#stitle').textContent='Teoría · '+l.querySelector('.lh h2').textContent;$('#sheet').hidden=false;document.body.classList.add('lock');$('#sbody').scrollTop=0;$('#sclose').focus({preventScroll:true})}
-function closeTheory(){if(!thL)return;thP.replaceWith(thL);thL=null;$('#sheet').hidden=true;document.body.classList.remove('lock');try{speechSynthesis.cancel()}catch(e){}scrollTo({top:thY,behavior:'instant'})}
+function closeTheory(){if(!thL)return;thP.replaceWith(thL);thL=null;$('#sheet').hidden=true;document.body.classList.remove('lock');stopAll();lsOff();scrollTo({top:thY,behavior:'instant'})}
 $('#sclose').addEventListener('click',closeTheory);
 $('#sheet').addEventListener('click',e=>{if(e.target.id=='sheet')closeTheory()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&thL)closeTheory()});
@@ -1284,7 +1299,7 @@ function confetti(el){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const t=e.target;
- const ls=t.closest('.lsay');if(ls){let sp=false;try{sp=speechSynthesis.speaking}catch(x){}if(sp&&ls.classList.contains('on')){try{speechSynthesis.cancel()}catch(x){}ls.classList.remove('on');return}$$('.lsay.on').forEach(x=>x.classList.remove('on'));ls.classList.add('on');const l=ls.closest('.lesson');sayEs([l.querySelector('.lh h2').textContent+'.',l.querySelector('.lh p').textContent+'.',...$$('.lead,.sm,.tip',l).map(x=>x.textContent)].join(' '));return}
+ const ls=t.closest('.lsay');if(ls){if(ls.classList.contains('on')){stopAll();ls.classList.remove('on');return}$$('.lsay.on').forEach(x=>x.classList.remove('on'));ls.classList.add('on');const l=ls.closest('.lesson');playSeq('es',[N(l.querySelector('.lh h2').textContent)+'. '+N(l.querySelector('.lh p').textContent)+'.',...$$('.lead,.sm,.tip',l).map(x=>x.textContent)],lsOff);return}
  const lb=t.closest('.lkb');if(lb){linkTap(lb);return}
  const op=t.closest('.it .op');if(op){const li=op.closest('.it');pick(li,op);clr(li);S.a[li.dataset.k]=op.dataset.i;save();return}
  const ch=t.closest('.it .chip');if(ch){const li=ch.closest('.it');if(ch.closest('.built')){const p=li.querySelector(`.pool .chip[data-n="${ch.dataset.n}"]`);if(p)p.classList.remove('used');ch.remove()}else addChip(li,ch);clr(li);saveOrder(li);save();return}
