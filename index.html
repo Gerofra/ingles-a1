@@ -166,6 +166,30 @@ nav.open .mbtn i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .acard .qq{font-size:14px;color:var(--mut);font-weight:700}
 .acard.on .qq{visibility:hidden}
 
+/* formas cortas */
+.sm{margin:0 0 12px;font-weight:700;color:var(--mut)}
+.apo{color:var(--no);font-size:1.25em}
+.ccard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--bg);border:3px solid var(--line);border-radius:20px;padding:12px 6px;font:inherit;color:inherit;cursor:pointer;min-height:136px}
+.ccard:hover{border-color:var(--c)}
+.ccard .lf{font:800 23px/1.1 'Baloo 2',sans-serif;white-space:nowrap}
+.gone{display:inline-block;color:var(--no);transition:transform .55s ease-in,opacity .55s}
+.ccard.on .gone{transform:translateY(26px) rotate(50deg);opacity:0}
+.ccard .ar{color:var(--mut);font-weight:800;line-height:1}
+.ccard .sf{font:800 28px/1.1 'Baloo 2',sans-serif;background:var(--c);color:var(--dk);border-radius:10px;padding:0 10px;white-space:nowrap;transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.3,1.7,.5,1) .3s,opacity .2s .3s}
+.ccard.on .sf{transform:none;opacity:1}
+.ccard .sf .apo{color:var(--no)}
+.ccard .why{font-size:14px;font-weight:700;color:var(--mut)}
+.ccard .w2{display:none}.ccard.on .w1{display:none}.ccard.on .w2{display:inline}
+.nt1{background:#ffc533;color:var(--dk);border-radius:8px;padding:0 8px}
+.wrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;font:800 22px/1.2 'Baloo 2',sans-serif;cursor:pointer}
+.wrow .w{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:4px 12px}
+.wrow .v{background:var(--c);border-color:var(--dk);color:var(--dk)}
+.wrow .nt{background:#ffc533;border-color:var(--dk);color:var(--dk)}
+.wrow .pt{padding-bottom:4px}
+.jmp{animation:hop 2.2s ease-in-out infinite}
+@keyframes hop{0%,55%,100%{transform:none}25%{transform:translateY(-14px)}}
+.eq{margin:8px 0;font:800 20px 'Baloo 2',sans-serif;color:var(--mut)}
+
 /* room */
 .room{position:relative;aspect-ratio:16/10;min-height:220px;border-radius:22px;overflow:hidden;border:3px solid var(--dk);background:linear-gradient(#ffe8c2 0 62%,#d9a066 62% 100%)}
 .room .shelf{position:absolute;left:60%;top:39%;width:30%;height:10px;background:#8a5a2b;border-radius:4px}
@@ -460,7 +484,8 @@ footer a{color:#ffd23f}
  .fi{transform:none!important;display:flex;flex-direction:column;gap:4px}
  .f,.bk{transform:none!important;backface-visibility:visible}
  .bk{background:#fff;border-style:dashed}
- .acard .art{transform:none;opacity:1}
+ .acard .art,.ccard .sf{transform:none;opacity:1}
+ .ccard .gone{transform:none;opacity:1}
  .acard .qq{display:none}
  .swap>b{opacity:1!important;transform:none!important}
  .swap{display:inline-flex;gap:4px}
@@ -614,19 +639,26 @@ footer a{color:#ffd23f}
  <div class="in">
   <p class="lead">El verbo <b>to be</b> significa <b>ser</b> o <b>estar</b>. Tiene tres formas. Mirá cómo cada pronombre cae en su caja:</p>
   <div class="buckets" id="bk"></div>
+  <div class="box" style="margin-top:22px"><h3>Formas cortas <small>(tocá cada tarjeta)</small></h3>
+   <p class="sm">Juntamos las dos palabras. La letra que se va la reemplaza un apóstrofo: <b class="apo">'</b></p>
+   <div class="cards" id="short"></div>
+   <p class="sm" style="margin:12px 0 0">Ojo: <b>I am not</b> → <b>I'm not</b>. ¡No existe <s>I amn't</s>!</p>
+  </div>
   <div class="g2" style="margin-top:22px">
-   <div class="box"><h3>La máquina del verbo <small>(elegí una persona)</small></h3><div class="mach" data-m="be" data-p="she"></div></div>
-   <div class="box"><h3>Formas cortas <small>(contracciones)</small></h3>
-    <p class="ex" data-say="I am. I'm."><span class="swap"><b>I am</b><b>I'm</b></span> nine.</p>
-    <p class="ex" data-say="She is. She's."><span class="swap"><b>She is</b><b>She's</b></span> my sister.</p>
-    <p class="ex" data-say="They are. They're."><span class="swap"><b>They are</b><b>They're</b></span> at school.</p>
-    <p class="ex" data-say="He is not. He isn't."> He <span class="swap"><b>is not</b><b>isn't</b></span> sad.</p>
-    <p class="ex" data-say="We are not. We aren't."> We <span class="swap"><b>are not</b><b>aren't</b></span> tired.</p>
-    <h3 style="margin-top:14px">Para preguntar, el verbo salta adelante</h3>
-    <p class="ex" data-say="You are ten. Are you ten?"><span class="swap"><b>You are ten.</b><b>Are you ten?</b></span></p>
-    <p class="ex" data-say="It is a dog. Is it a dog?"><span class="swap"><b>It is a dog.</b><b>Is it a dog?</b></span></p>
+   <div class="box"><h3>Para negar: agregamos <span class="nt1">not</span></h3>
+    <div class="wrow" data-say="She is not sad."><span class="w">She</span><span class="w v">is</span><span class="w nt">not</span><span class="w">sad</span><span class="pt">.</span></div>
+    <p class="eq">= forma corta</p>
+    <div class="wrow" data-say="She isn't sad."><span class="w">She</span><span class="w v">isn't</span><span class="w">sad</span><span class="pt">.</span></div>
+    <div class="wrow" style="margin-top:14px" data-say="They aren't at school."><span class="w">They</span><span class="w v">aren't</span><span class="w">at school</span><span class="pt">.</span></div>
+   </div>
+   <div class="box"><h3>Para preguntar: el verbo salta adelante</h3>
+    <div class="wrow" data-say="You are ten."><span class="w">You</span><span class="w v">are</span><span class="w">ten</span><span class="pt">.</span></div>
+    <p class="eq">↓</p>
+    <div class="wrow" data-say="Are you ten?"><span class="w v jmp">Are</span><span class="w">you</span><span class="w">ten</span><span class="pt">?</span></div>
+    <div class="wrow" style="margin-top:14px" data-say="Is it a dog?"><span class="w v jmp">Is</span><span class="w">it</span><span class="w">a dog</span><span class="pt">?</span></div>
    </div>
   </div>
+  <div class="box" style="margin-top:22px"><h3>La máquina del verbo <small>(elegí una persona)</small></h3><div class="mach" data-m="be" data-p="she"></div></div>
   <div class="tip"><div>En las respuestas cortas con <b>Yes</b> no se usa la forma corta: <i>Are you happy? — Yes, I am.</i> ✔ &nbsp; <s>Yes, I'm.</s> ✘</div></div>
   <a class="go" href="#p-t2">Practicar am / is / are →</a>
  </div>
@@ -881,6 +913,8 @@ let dd=0;$('#bk').innerHTML=BK.map(([v,ps])=>`<div class="bucket"><div class="ch
 const AN=[['🍎','apple','an'],['🍌','banana','a'],['🥚','egg','an'],['🐶','dog','a'],['🍊','orange','an'],['☂️','umbrella','an'],['🐱','cat','a'],['🐘','elephant','an'],['✏️','pencil','a'],['🍦','ice cream','an'],['🏠','house','a'],['🐙','octopus','an']];
 $('#aan').innerHTML=AN.map(([e,w,a],i)=>`<button type="button" class="acard pop" style="--d:${i}" data-say="${a} ${w}"><span class="big">${e}</span><span class="aw"><span class="art">${a}</span> ${w}</span><span class="qq">¿a o an?</span></button>`).join('');
 
+const SH=[['I','am',"I'm",'a'],['you','are',"you're",'a'],['he','is',"he's",'i'],['she','is',"she's",'i'],['it','is',"it's",'i'],['we','are',"we're",'a'],['they','are',"they're",'a'],['is','not',"isn't",'o'],['are','not',"aren't",'o']];
+$('#short').innerHTML=SH.map(([a,b,c,x],i)=>`<button type="button" class="ccard pop" style="--d:${i}" data-say="${a} ${b}. ${c}."><span class="lf">${a} ${b.replace(x,`<b class="gone">${x}</b>`)}</span><span class="ar">↓</span><span class="sf">${c.replace("'",'<b class="apo">\'</b>')}</span><span class="why"><span class="w1">¿cómo queda?</span><span class="w2">se va la "${x}"</span></span></button>`).join('');
 const ROOM=[['🪟','window',13,22],['💡','lamp',42,12],['🛏️','bed',20,70],['🐱','cat',26,54],['📕','book',68,31],['📗','book',75,31],['📘','book',82,31],['🪑','chair',58,70],['🪑','chair',88,72],['⚽','ball',42,88],['⚽','ball',50,92],['⚽','ball',70,90],['⚽','ball',78,94]];
 const room=()=>`<i class="shelf"></i>`+ROOM.map(([e,k,x,y],i)=>`<span data-k="${k}" style="left:${x}%;top:${y}%;--d:${i}">${e}</span>`).join('');
 $('#room').innerHTML=room();
@@ -1147,7 +1181,7 @@ document.addEventListener('click',e=>{
  if(ex&&t.closest('.show')){show(ex);return}
  if(ex&&t.closest('.rst')){rst(ex);return}
  const f=t.closest('.flip');if(f){f.classList.toggle('on');if(f.classList.contains('on'))say(f.dataset.say);return}
- const ac=t.closest('.acard');if(ac){ac.classList.add('on');say(ac.dataset.say);return}
+ const ac=t.closest('.acard,.ccard');if(ac){ac.classList.add('on');say(ac.dataset.say);return}
  if(t.closest('.pb,button,input,select,a,label'))return;
  const s=t.closest('.ex,[data-say]');if(s)say(textOf(s));
 });
@@ -1175,7 +1209,7 @@ $('#askno').addEventListener('click',()=>{ask.hidden=true});
 ask.addEventListener('click',e=>{if(e.target==ask)ask.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')ask.hidden=true});
 $('#askyes').addEventListener('click',()=>{
- $$('.exc').forEach(rst);$$('.flip.on,.acard.on').forEach(x=>x.classList.remove('on'));
+ $$('.exc').forEach(rst);$$('.flip.on,.acard.on,.ccard.on').forEach(x=>x.classList.remove('on'));
  S={a:{},s:{},who:{},c:{}};$('#nm').value='';$('#dt').value='';$$('.ptopic').forEach(x=>{if(!x.hidden)closeT(x)});
  try{localStorage.removeItem(KEY)}catch(e){}
  save();stars();ask.hidden=true;scrollTo({top:0});
